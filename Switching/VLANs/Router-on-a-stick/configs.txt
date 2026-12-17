@@ -1,0 +1,7 @@
+Configurations on these devices have been done previously, in the create_VLANS lab 
+    * Four VPCS
+    * Cisco Switch
+
+========================================
+CRouter-1
+========================================

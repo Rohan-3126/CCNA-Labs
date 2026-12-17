@@ -1,0 +1,76 @@
+========================================
+PC1
+========================================
+
+PC1> ip 192.168.10.100 255.255.255.0
+Checking for duplicate address...
+PC1 : 192.168.10.100 255.255.255.0
+
+
+========================================
+PC2
+========================================
+
+PC2> ip 192.168.10.200 255.255.255.0
+Checking for duplicate address...
+PC2 : 192.168.10.200 255.255.255.0
+
+PC3> 
+
+========================================
+PC3
+========================================
+
+PC3> ip 192.168.20.100 255.255.255.0
+Checking for duplicate address...
+PC3 : 192.168.20.100 255.255.255.0
+
+
+
+========================================
+PC4
+========================================
+
+PC4> ip 192.168.20.200 255.255.255.0
+Checking for duplicate address...
+PC4 : 192.168.20.200 255.255.255.0
+
+PC4> 
+
+========================================
+CSwitch-1
+========================================
+
+Switch>en
+Switch#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#vlan 10   
+Switch(config-vlan)#name IT
+Switch(config-vlan)#end
+*Dec 15 07:35:22.863: %SYS-5-CONFIG_I: Configured from console by console
+
+Switch#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#int range Gig 0/2-3
+Switch(config-if-range)#switchport access vlan 10
+Switch(config-if-range)#end
+*Dec 15 07:36:09.875: %SYS-5-CONFIG_I: Configured from console by console
+
+Switch#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#vlan 20
+Switch(config-vlan)#name HR
+Switch(config-vlan)#exit
+Switch(config)#int range Gig 1/0-1
+Switch(config-if-range)#switchport access vlan 20
+Switch(config-if-range)#end
+Switch#
+*Dec 15 07:37:37.761: %SYS-5-CONFIG_I: Configured from console by console
+
+
+
+
+
+
+
+

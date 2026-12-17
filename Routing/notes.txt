@@ -1,0 +1,11 @@
+->  Anatomy of the "ip route" command :
+    ip route  [Where do I want to go?]  [How big is that network?]  [Who do I hand the packet to next?]
+
+-> default routes are like static routes but it uses ip route 0.0.0.0 0.0.0.0 <next hop ip address>
+
+-> The next-hop IP in a static route is always the IP address assigned to the ingress (receiving) interface of the next router in the path.
+
+-> Such as in this example we used 
+    ip route 192.168.10.1 255.255.255.0 10.0.1.2, where 10.0.1.2 is the ingress interface of the router R2 from R1
+
+

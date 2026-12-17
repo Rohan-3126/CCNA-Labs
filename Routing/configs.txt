@@ -1,0 +1,110 @@
+========================================
+PC1
+========================================
+
+PC1> ip 192.168.10.100 255.255.255.0 192.168.10.1
+Checking for duplicate address...
+PC1 : 192.168.10.100 255.255.255.0 gateway 192.168.10.1
+
+PC1> save
+Saving startup configuration to  startup.vpc
+.  done
+
+PC1> 
+
+
+========================================
+PC2
+========================================
+
+PC2> ip 192.168.3.100 255.255.255.0 192.168.3.1
+Checking for duplicate address...
+PC2 : 192.168.3.100 255.255.255.0 gateway 192.168.3.1
+
+PC2> save
+Saving startup configuration to  startup.vpc
+.  done
+
+PC2> 
+
+
+========================================
+R1
+========================================
+
+Router>enable
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#hostname R1
+
+R1(config)#interface GigabitEthernet0/1
+R1(config-if)#ip address 192.168.10.1 255.255.255.0
+R1(config-if)#no shutdown
+R1(config-if)#exit
+
+R1(config)#interface GigabitEthernet0/2
+R1(config-if)#ip address 10.0.1.1 255.255.255.252
+R1(config-if)#no shutdown
+R1(config-if)#exit
+
+R1(config)#ip route 0.0.0.0 0.0.0.0 10.0.1.2
+R1(config)#end
+R1#write memory
+Building configuration...
+[OK]
+R1#
+
+
+========================================
+R2
+========================================
+
+Router>enable
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#hostname R2
+
+R2(config)#interface GigabitEthernet0/1
+R2(config-if)#ip address 10.0.1.2 255.255.255.252
+R2(config-if)#no shutdown
+R2(config-if)#exit
+
+R2(config)#interface GigabitEthernet0/2
+R2(config-if)#ip address 10.0.2.1 255.255.255.252
+R2(config-if)#no shutdown
+R2(config-if)#exit
+
+R2(config)#ip route 192.168.10.0 255.255.255.0 10.0.1.1
+R2(config)#ip route 192.168.3.0 255.255.255.0 10.0.2.2
+R2(config)#end
+R2#write memory
+Building configuration...
+[OK]
+R2#
+
+
+========================================
+R3
+========================================
+
+Router>enable
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#hostname R3
+
+R3(config)#interface GigabitEthernet0/1
+R3(config-if)#ip address 10.0.2.2 255.255.255.252
+R3(config-if)#no shutdown
+R3(config-if)#exit
+
+R3(config)#interface GigabitEthernet0/2
+R3(config-if)#ip address 192.168.3.1 255.255.255.0
+R3(config-if)#no shutdown
+R3(config-if)#exit
+
+R3(config)#ip route 0.0.0.0 0.0.0.0 10.0.2.1
+R3(config)#end
+R3#write memory
+Building configuration...
+[OK]
+R3#

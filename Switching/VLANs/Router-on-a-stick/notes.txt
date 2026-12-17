@@ -1,0 +1,16 @@
+==========
+  Notes
+==========
+
+-> Create VLANs by using the VLAN <number> as "vlan 10"
+-> Give VLAN Name by using name command as "name IT"
+
+-> Interface allocation to vlans are as follows
+    * int range Gig 0/2-3
+    * int range Gig 0/3 - Gig 1/1
+
+-> Use "switchport access <vlan> <vlan number>" to add the interfaces to the VLAN
+
+-> Verification 
+    * "show interfaces status"
+    * "show vlan brief"

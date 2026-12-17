@@ -16,15 +16,12 @@ Configure two VLANs one named IT (vlan 10) and HR (vlan 20). Add two PCs to each
 
 ## IP Addressing
 
-| Device | IP Address | Subnet Mask |
-|---------|------------|-------------|
-| PC1 | 10.1.1.100 | 255.255.255.0 |
-| PC2 | 10.1.1.200 | 255.255.255.0 |
+| Device | IP Address | Subnet Mask | Port |
+|---------|------------|-------------|----------|
+| PC1 | 192.168.10.100 | 255.255.255.0 | Gig 0/2 |
+| PC2 | 192.168.10.200 | 255.255.255.0 | Gig 0/3 |
+| PC3 | 192.168.20.100 | 255.255.255.0 | Gig 1/0 |
+| PC4 | 192.168.20.200 | 255.255.255.0 | Gig 1/1 |
 
 ## Concepts covered
-
-- Layer 2 Switching
-- IPv4 Addressing
-- ARP
-- MAC Address Learning
-- ICMP Ping
+- Virtual LANs
