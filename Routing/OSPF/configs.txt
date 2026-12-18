@@ -1,0 +1,131 @@
+========================================
+PC1
+========================================
+
+PC1> ip 192.168.1.100 255.255.255.0 192.168.1.1
+Checking for duplicate address...
+PC1 : 192.168.10.100 255.255.255.0 gateway 192.168.10.1
+
+PC1> save
+Saving startup configuration to  startup.vpc
+.  done
+
+========================================
+PC2
+========================================
+
+PC2> ip 192.168.3.100 255.255.255.0 192.168.3.1
+Checking for duplicate address...
+PC2 : 192.168.3.100 255.255.255.0 gateway 192.168.3.1
+
+PC2> save
+Saving startup configuration to  startup.vpc
+.  done
+
+========================================
+R1
+========================================
+Router>en
+Router#conf t
+Enter configuration commands, one per line. End with CNTL/Z.
+Router(config)#hostname R1
+
+R1(config)#int Gig 0/1 
+R1(config-if)#ip address 192.168.1.1 255.255.255.0
+R1(config-if)#no shutdown
+*Dec 18 08:43:14.963: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up
+*Dec 18 08:43:15.963: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up
+
+R1(config-if)#int Gig 0/2
+R1(config-if)#ip address 10.0.1.1 255.255.255.252
+R1(config-if)#no shutdown
+*Dec 18 08:43:48.321: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to up
+*Dec 18 08:43:49.321: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to up
+R1(config)#exit
+
+R1(config)#router ospf 1
+R1(config-router)#router-id 1.1.1.1
+R1(config-router)#network 192.168.1.0 0.0.0.255 area 0
+R1(config-router)#network 10.0.1.0 0.0.0.3 area 0     
+R1(config-router)#end
+*Dec 18 08:50:36.057: %SYS-5-CONFIG_I: Configured from console by console
+*Dec 18 08:50:51.692: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+
+========================================
+R2
+========================================
+Router>en
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#hostname R2
+
+R2(config)#int Gig 0/1 
+R2(config-if)#ip address 10.0.1.2 255.255.255.252
+R2(config-if)#no shutdown
+*Dec 18 08:44:28.718: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up
+*Dec 18 08:44:29.718: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up
+
+R2(config-if)#int Gig 0/2
+R2(config-if)#ip address 10.0.2.1 255.255.255.252
+R2(config-if)#no shutdown
+*Dec 18 08:44:50.587: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to up
+*Dec 18 08:44:51.587: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to up
+R2(config)#exit 
+
+R2(config)#router ospf 1
+R2(config-router)#router-id 2.2.2.2
+R2(config-router)#network 10.0.1.0 0.0.0.3 area 0
+R2(config-router)#network 10.0.2.0 0.0.0.3 area 0
+R2(config-router)#end
+*Dec 18 08:50:23.687: %SYS-5-CONFIG_I: Configured from console by console
+*Dec 18 08:50:24.303: %OSPF-5-ADJCHG: Process 1, Nbr 3.3.3.3 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Dec 18 08:50:51.620: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/1 from LOADING to FULL, Loading Done
+
+
+
+========================================
+R3
+========================================
+Router>en
+Router#conf t 
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+Router(config)#int Gig 0/1
+Router(config-if)#ip address 10.0.2.2 255.255.255.252
+Router(config-if)#no shutdown
+*Dec 18 08:45:29.397: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up
+*Dec 18 08:45:30.397: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up
+
+Router(config-if)#int Gig 0/2
+Router(config-if)#ip add 192.168.3.1 255.255.255.0 
+Router(config-if)#no shutdown
+*Dec 18 08:55:29.397: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to up
+*Dec 18 08:55:30.397: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/2, changed state to up
+Router(config-if)#exit
+
+Router(config)#hostname R3
+R3(config)#router ospf 1
+R3(config-router)#router-id 3.3.3.3
+R3(config-router)#network 192.168.3.0 0.0.0.255 area 0   
+R3(config-router)#network 10.0.2.0 0.0.0.3 area 0
+R3(config-router)#end
+*Dec 18 08:50:28.818: %SYS-5-CONFIG_I: Configured from console by console
+*Dec 18 08:50:24.507: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/1 from LOADING to FULL, Loading Done
+
+=== === ===
+NOTE
+=== === ===
+
+The Interfaces can also be configured like this without the network and wildcard masks for speed in the interfaces themselves like this :
+-----------------------------
+R2>en
+R2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2(config)#router ospf 1
+R2(config-router)#router-id 2.2.2.2
+R2(config-router)#exit
+R2(config)#int Gig 0/1
+R2(config-if)#ip ospf 1 area 0
+R2(config-if)#int Gig 0/2
+R2(config-if)#ip ospf 1 area 0
+-----------------------------

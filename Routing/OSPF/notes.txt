@@ -1,0 +1,29 @@
+-> OSPF Configuration starts with "router ospf <process-ID>", where process ID is commonly 1.
+
+-> Assign router IDs to the routers of the form A.B.C.D, (I have used the router number as, R2 - 2.2.2.2)
+    -> This router-id is used for DR, BDR elections, if not given can default to highest loopback IP on the interface and the highest physical IP address
+
+-> There are two methods of adding a network to the OSPF area
+    - By using network id and its wildcard masks like "network 192.168.1.0 area 0"
+    - By using interfaces such as "ip ospf 1 area 0", in interface configuration mode
+
+-> For an example :
+
+    R1>en
+    R1#conf t
+    R1(config)#int Gig 0/1
+    R1(config-int)#ip address 192.168.1.1 255.255.255.0
+    R1(config-int)#no shut
+    R1(config)#int Gig 0/2
+    R1(config-int)#ip address 10.0.1.1 255.255.255.252
+    R1(config-int)#no shut
+    R1(config-int)#exit
+    R1(config)#router ospf 1
+    R1(config-router)#router-id 1.1.1.1
+    R1(config-router)#exit
+    R1(config)#int Gig 0/1
+    R1(config-int)#ip ospf 1 area 0
+    R1(config-int)#int Gig 0/2
+    R1(config-int)#ip ospf 1 area 0
+    R1(config-int)#end
+    R1#
