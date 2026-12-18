@@ -38,6 +38,7 @@ ccna-labs/
 ├── configs.txt
 ├── outcome.md
 ├── README.md
+├── notes.txt
 └── topology.png
 ```
 
@@ -47,6 +48,7 @@ Each lab contains:
 * `outcome.txt` – Verification commands, outputs and observations.
 * `README.md` – Lab objective, topology, addressing and concepts.
 * `topology.png` – GNS3 topology diagram.
+* `notes.txt` – Small bits of information, which can be useful.
 
 
 
